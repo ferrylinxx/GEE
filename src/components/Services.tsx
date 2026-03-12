@@ -1,175 +1,88 @@
 "use client";
-
-import { useEffect, useRef } from "react";
-import { TrendingUp, BarChart3, FileText, Briefcase, Globe, Users } from "lucide-react";
+import { TrendingUp, BarChart2, FileSearch, Globe, Cpu, Users } from "lucide-react";
 
 const services = [
   {
     icon: TrendingUp,
-    title: "Consultoría Económica",
-    description:
-      "Análisis macroeconómico y microeconómico adaptado a las necesidades específicas de tu empresa. Diagnósticos precisos para decisiones estratégicas.",
-    tags: ["Macro", "Micro", "Regulación"],
-    highlight: true,
+    color: "#6366f1",
+    title: "Consultoría Macroeconómica",
+    desc: "Análisis del entorno económico global y local para anticipar tendencias e identificar oportunidades antes que la competencia.",
   },
   {
-    icon: BarChart3,
+    icon: BarChart2,
+    color: "#8b5cf6",
     title: "Análisis de Mercados",
-    description:
-      "Estudios de mercado profundos con metodología cuantitativa y cualitativa. Identificación de oportunidades y amenazas competitivas.",
-    tags: ["Benchmarking", "Competencia", "Demanda"],
-    highlight: false,
+    desc: "Estudios de demanda, competencia y posicionamiento con metodología cuantitativa y cualitativa de vanguardia.",
   },
   {
-    icon: FileText,
+    icon: FileSearch,
+    color: "#ec4899",
     title: "Informes Sectoriales",
-    description:
-      "Publicaciones periódicas sobre sectores clave de la economía catalana y española. Datos actualizados y análisis prospectivos.",
-    tags: ["Sectorial", "Prospectiva", "Datos"],
-    highlight: false,
-  },
-  {
-    icon: Briefcase,
-    title: "Estrategia Empresarial",
-    description:
-      "Acompañamiento en la definición y ejecución de planes estratégicos con rigor analítico y visión de largo plazo.",
-    tags: ["Planificación", "Innovación", "Crecimiento"],
-    highlight: false,
+    desc: "Publicaciones periódicas con datos actualizados, benchmarks y perspectivas para los sectores más dinámicos de la economía.",
   },
   {
     icon: Globe,
-    title: "Comercio Internacional",
-    description:
-      "Análisis de mercados exteriores, estrategias de internacionalización y evaluación de riesgos geopolíticos y económicos globales.",
-    tags: ["Exportación", "Geopolítica", "Riesgo"],
-    highlight: false,
+    color: "#06b6d4",
+    title: "Internacionalización",
+    desc: "Expansión a nuevos mercados con análisis de riesgo país, estudios de viabilidad y hoja de ruta estratégica.",
+  },
+  {
+    icon: Cpu,
+    color: "#10b981",
+    title: "Economía Digital",
+    desc: "Evaluación del impacto económico de la transformación digital: IA, plataformas, comercio electrónico y nuevos modelos de negocio.",
   },
   {
     icon: Users,
-    title: "Formación Especializada",
-    description:
-      "Programas formativos en economía aplicada, análisis de datos y metodología para equipos directivos y técnicos.",
-    tags: ["Executive", "Técnico", "In-company"],
-    highlight: false,
+    color: "#f59e0b",
+    title: "Estrategia Corporativa",
+    desc: "Acompañamiento ejecutivo en fusiones, adquisiciones, reestructuraciones y planificación estratégica a largo plazo.",
   },
 ];
 
 export default function Services() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const els = sectionRef.current?.querySelectorAll(".animate-card");
-    els?.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="servicios" className="py-28 bg-white" ref={sectionRef}>
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="servicios" className="py-32" style={{ background: "var(--bg2)" }}>
+      <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest mb-4"
-            style={{ background: "rgba(15,42,74,0.07)", color: "var(--navy)" }}
-          >
-            NUESTROS SERVICIOS
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "var(--navy)" }}>
-            Expertise Económico al Servicio de tu Negocio
+        <div className="max-w-2xl mb-16">
+          <span className="tag mb-4 inline-flex">Servicios</span>
+          <h2 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+            Todo lo que necesitas<br />
+            <span className="text-gradient">en un solo lugar.</span>
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto text-base leading-relaxed">
-            Combinamos rigor académico con experiencia empresarial para ofrecer soluciones
-            que generan valor real y tangible.
+          <p style={{ color: "var(--muted)" }} className="text-lg leading-relaxed">
+            Desde el análisis macro hasta la ejecución estratégica, cubrimos todo el espectro
+            del asesoramiento económico empresarial.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, i) => {
-            const Icon = service.icon;
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {services.map((s, i) => {
+            const Icon = s.icon;
             return (
               <div
                 key={i}
-                className="animate-card section-fade group relative rounded-2xl p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  background: service.highlight ? "var(--navy)" : "var(--gray-50)",
-                  border: service.highlight
-                    ? "1px solid var(--navy)"
-                    : "1px solid var(--gray-200)",
-                  transitionDelay: `${i * 80}ms`,
-                  boxShadow: service.highlight ? "0 20px 60px rgba(15,42,74,0.25)" : "none",
-                }}
+                className="glass-card rounded-2xl p-6 group cursor-pointer"
               >
-                {service.highlight && (
-                  <div
-                    className="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-widest"
-                    style={{ background: "var(--gold)", color: "var(--navy)" }}
-                  >
-                    POPULAR
-                  </div>
-                )}
-
+                {/* Icon */}
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-                  style={{
-                    background: service.highlight
-                      ? "rgba(201,168,76,0.2)"
-                      : "rgba(15,42,74,0.08)",
-                  }}
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
+                  style={{ background: `${s.color}18`, border: `1px solid ${s.color}30` }}
                 >
-                  <Icon
-                    size={22}
-                    style={{ color: service.highlight ? "var(--gold)" : "var(--navy)" }}
-                  />
+                  <Icon size={20} style={{ color: s.color }} />
                 </div>
 
-                <h3
-                  className="text-lg font-bold mb-3"
-                  style={{ color: service.highlight ? "white" : "var(--navy)" }}
-                >
-                  {service.title}
-                </h3>
-
-                <p
-                  className="text-sm leading-relaxed mb-5"
-                  style={{ color: service.highlight ? "rgba(255,255,255,0.65)" : "#6b7280" }}
-                >
-                  {service.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-full text-[11px] font-medium"
-                      style={{
-                        background: service.highlight
-                          ? "rgba(255,255,255,0.1)"
-                          : "rgba(15,42,74,0.07)",
-                        color: service.highlight ? "rgba(255,255,255,0.7)" : "var(--navy)",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="text-base font-bold text-white mb-2">{s.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{s.desc}</p>
 
                 <div
-                  className="mt-6 flex items-center gap-1 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{ color: service.highlight ? "var(--gold)" : "var(--navy)" }}
+                  className="mt-5 flex items-center gap-1.5 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0"
+                  style={{ color: s.color }}
                 >
-                  Saber más →
+                  Explorar servicio
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </div>
               </div>
             );

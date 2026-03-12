@@ -1,144 +1,109 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
-const navLinks = [
-  {
-    label: "Servicios",
-    href: "#servicios",
-    children: [
-      { label: "Consultoría Económica", href: "#servicios" },
-      { label: "Análisis de Mercados", href: "#servicios" },
-      { label: "Informes Sectoriales", href: "#servicios" },
-      { label: "Estrategia Empresarial", href: "#servicios" },
-    ],
-  },
+const links = [
+  { label: "Servicios", href: "#servicios" },
   { label: "Nosotros", href: "#nosotros" },
   { label: "Equipo", href: "#equipo" },
-  { label: "Publicaciones", href: "#publicaciones" },
+  { label: "Insights", href: "#insights" },
   { label: "Contacto", href: "#contacto" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white shadow-md py-3"
-          : "bg-transparent py-5"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      style={{
+        background: scrolled ? "rgba(7,9,15,0.85)" : "transparent",
+        backdropFilter: scrolled ? "blur(24px)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.05)" : "none",
+      }}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: "var(--navy)" }}>
-            <span className="text-white font-bold text-lg">GE</span>
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black text-white animated-gradient-bg"
+          >
+            G
           </div>
-          <div>
-            <span
-              className="text-xl font-bold tracking-tight block leading-none"
-              style={{ color: scrolled ? "var(--navy)" : "white" }}
-            >
-              GEE
-            </span>
-            <span
-              className="text-xs tracking-widest block"
-              style={{ color: scrolled ? "var(--gold)" : "var(--gold-light)" }}
-            >
-              ECONOMICS
-            </span>
-          </div>
+          <span className="font-bold text-white text-sm tracking-tight">
+            GEE<span className="text-gradient font-black">.</span>
+          </span>
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop */}
         <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <div
-              key={link.label}
-              className="relative"
-              onMouseEnter={() => link.children && setActiveDropdown(link.label)}
-              onMouseLeave={() => setActiveDropdown(null)}
+          {links.map((l) => (
+            <Link
+              key={l.label}
+              href={l.href}
+              className="px-4 py-2 text-sm rounded-lg transition-all duration-200 hover:bg-white/5"
+              style={{ color: "var(--muted)" }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "white")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
             >
-              <Link
-                href={link.href}
-                className={`flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
-                  scrolled
-                    ? "text-gray-700 hover:text-[var(--navy)] hover:bg-gray-100"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                {link.label}
-                {link.children && <ChevronDown size={14} />}
-              </Link>
-              {link.children && activeDropdown === link.label && (
-                <div className="absolute top-full left-0 mt-1 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
-                  {link.children.map((child) => (
-                    <Link
-                      key={child.label}
-                      href={child.href}
-                      className="block px-4 py-2.5 text-sm text-gray-700 hover:text-[var(--navy)] hover:bg-gray-50 transition-colors"
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+              {l.label}
+            </Link>
           ))}
-          <Link
-            href="#contacto"
-            className="ml-4 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 hover:opacity-90"
-            style={{ background: "var(--gold)", color: "var(--navy)" }}
-          >
-            Consulta Gratuita
-          </Link>
         </nav>
 
-        {/* Mobile Toggle */}
+        <div className="hidden md:flex items-center gap-3">
+          <Link
+            href="#contacto"
+            className="px-4 py-2 text-sm font-semibold text-white rounded-lg transition-all duration-200 hover:opacity-80"
+            style={{ background: "var(--accent)" }}
+          >
+            Consulta gratis
+          </Link>
+        </div>
+
+        {/* Mobile */}
         <button
           className="md:hidden p-2 rounded-lg"
-          style={{ color: scrolled ? "var(--navy)" : "white" }}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          style={{ color: "var(--muted)" }}
+          onClick={() => setOpen(!open)}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-lg">
-          <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <div key={link.label}>
-                <Link
-                  href={link.href}
-                  className="block px-4 py-3 text-sm font-medium text-gray-700 hover:text-[var(--navy)] hover:bg-gray-50 rounded-lg"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              </div>
+      {/* Mobile menu */}
+      {open && (
+        <div
+          className="md:hidden border-t"
+          style={{ background: "rgba(7,9,15,0.97)", borderColor: "var(--border)" }}
+        >
+          <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
+            {links.map((l) => (
+              <Link
+                key={l.label}
+                href={l.href}
+                className="px-4 py-3 text-sm rounded-lg transition-colors hover:bg-white/5"
+                style={{ color: "var(--muted)" }}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </Link>
             ))}
             <Link
               href="#contacto"
-              className="mt-2 px-5 py-3 text-sm font-semibold rounded-lg text-center"
-              style={{ background: "var(--navy)", color: "white" }}
-              onClick={() => setMobileOpen(false)}
+              className="mt-2 px-4 py-3 text-sm font-semibold text-white rounded-xl text-center"
+              style={{ background: "var(--accent)" }}
+              onClick={() => setOpen(false)}
             >
-              Consulta Gratuita
+              Consulta gratis
             </Link>
           </div>
         </div>

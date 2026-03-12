@@ -1,135 +1,62 @@
 "use client";
 
-import { Linkedin, Mail } from "lucide-react";
-
 const team = [
-  {
-    name: "Dr. Jordi Mascarell",
-    role: "Director General & Economista Jefe",
-    bio: "Doctor en Economía por la UB. Más de 20 años de experiencia en consultoría macroeconómica y análisis sectorial.",
-    initials: "JM",
-    color: "#0f2a4a",
-    areas: ["Macro", "Política Económica"],
-  },
-  {
-    name: "Dra. Marta Puigdomènech",
-    role: "Directora de Análisis de Mercados",
-    bio: "Especialista en econometría avanzada y modelos de predicción. Ex-analista del Banco de España.",
-    initials: "MP",
-    color: "#1a3a5c",
-    areas: ["Econometría", "Mercados"],
-  },
-  {
-    name: "Marc Rovira Suñé",
-    role: "Director de Estrategia Empresarial",
-    bio: "MBA por ESADE. Consultor con experiencia en transformación estratégica de empresas medianas y grandes.",
-    initials: "MR",
-    color: "#c9a84c",
-    areas: ["Estrategia", "M&A"],
-  },
-  {
-    name: "Dra. Anna Ferrer",
-    role: "Responsable de Comercio Internacional",
-    bio: "Especialista en mercados emergentes y geopolítica económica. Colaboradora habitual de medios especializados.",
-    initials: "AF",
-    color: "#2c5282",
-    areas: ["Internacional", "Riesgo País"],
-  },
-  {
-    name: "Pau Casanova",
-    role: "Analista Senior de Datos",
-    bio: "Experto en big data económico y visualización de datos. Lidera la plataforma GEE Analytics.",
-    initials: "PC",
-    color: "#285e61",
-    areas: ["Data Science", "Visualización"],
-  },
-  {
-    name: "Laura Güell Torras",
-    role: "Economista Sectorial",
-    bio: "Especializada en los sectores industrial y energético de la economía catalana y española.",
-    initials: "LG",
-    color: "#744210",
-    areas: ["Industria", "Energía"],
-  },
+  { name: "Dr. Jordi Mascarell", role: "Director General", area: "Macroeconomía", init: "JM", grad: ["#6366f1","#8b5cf6"] },
+  { name: "Dra. Marta Puigdomènech", role: "Directora de Análisis", area: "Econometría", init: "MP", grad: ["#8b5cf6","#ec4899"] },
+  { name: "Marc Rovira", role: "Director de Estrategia", area: "Corporativo", init: "MR", grad: ["#ec4899","#f59e0b"] },
+  { name: "Dra. Anna Ferrer", role: "Comercio Internacional", area: "Geopolítica", init: "AF", grad: ["#06b6d4","#6366f1"] },
+  { name: "Pau Casanova", role: "Data Science Lead", area: "Big Data", init: "PC", grad: ["#10b981","#06b6d4"] },
+  { name: "Laura Güell", role: "Economista Sectorial", area: "Industria & Energía", init: "LG", grad: ["#f59e0b","#10b981"] },
 ];
 
 export default function Team() {
   return (
-    <section id="equipo" className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
+    <section id="equipo" className="py-32" style={{ background: "var(--bg2)" }}>
+      <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest mb-4"
-            style={{ background: "rgba(15,42,74,0.07)", color: "var(--navy)" }}
-          >
-            NUESTRO EQUIPO
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "var(--navy)" }}>
-            Expertos con Visión Estratégica
+          <span className="tag mb-4 inline-flex">Equipo</span>
+          <h2 className="text-4xl md:text-5xl font-black text-white leading-tight">
+            Las mentes detrás del <span className="text-gradient">análisis.</span>
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto text-base">
-            Un equipo multidisciplinar de economistas, analistas y estrategas comprometidos con la excelencia.
-          </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {team.map((member, i) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {team.map((m, i) => (
             <div
               key={i}
-              className="group rounded-2xl overflow-hidden border transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-              style={{ borderColor: "var(--gray-200)" }}
+              className="glass-card rounded-2xl overflow-hidden group cursor-pointer"
             >
-              {/* Top banner */}
-              <div
-                className="h-24 flex items-end px-6 pb-0 relative"
-                style={{ background: `linear-gradient(135deg, ${member.color}, ${member.color}cc)` }}
-              >
-                <div
-                  className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold text-white border-4 border-white translate-y-8 relative z-10"
-                  style={{ background: member.color }}
-                >
-                  {member.initials}
-                </div>
-              </div>
+              {/* Gradient band */}
+              <div className="h-1 w-full"
+                style={{ background: `linear-gradient(90deg, ${m.grad[0]}, ${m.grad[1]})` }} />
 
-              {/* Content */}
-              <div className="bg-white p-6 pt-12">
-                <h3 className="text-base font-bold mb-0.5" style={{ color: "var(--navy)" }}>
-                  {member.name}
-                </h3>
-                <p className="text-xs font-semibold mb-3" style={{ color: "var(--gold)" }}>
-                  {member.role}
-                </p>
-                <p className="text-sm text-gray-600 leading-relaxed mb-4">{member.bio}</p>
-
-                {/* Areas */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {member.areas.map((area) => (
-                    <span
-                      key={area}
-                      className="px-2.5 py-1 rounded-full text-[11px] font-medium"
-                      style={{ background: "rgba(15,42,74,0.07)", color: "var(--navy)" }}
-                    >
-                      {area}
-                    </span>
-                  ))}
+              <div className="p-6">
+                {/* Avatar */}
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-black text-white mb-4 transition-transform duration-300 group-hover:scale-105"
+                  style={{ background: `linear-gradient(135deg, ${m.grad[0]}, ${m.grad[1]})`, boxShadow: `0 8px 24px ${m.grad[0]}40` }}>
+                  {m.init}
                 </div>
 
-                {/* Actions */}
-                <div className="flex gap-2 pt-3 border-t" style={{ borderColor: "var(--gray-100)" }}>
-                  <button
-                    className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-[var(--navy)] transition-colors"
-                    aria-label={`LinkedIn de ${member.name}`}
-                  >
-                    <Linkedin size={14} /> LinkedIn
+                <h3 className="text-base font-bold text-white mb-0.5">{m.name}</h3>
+                <p className="text-sm font-medium mb-3" style={{ color: m.grad[0] }}>{m.role}</p>
+
+                <span className="tag text-[11px]">{m.area}</span>
+
+                {/* Hover action */}
+                <div className="mt-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
+                  <button className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:bg-white/10"
+                    style={{ border: "1px solid var(--border2)" }}
+                    aria-label="LinkedIn">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-white/50">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+                    </svg>
                   </button>
-                  <button
-                    className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-[var(--navy)] transition-colors ml-4"
-                    aria-label={`Email de ${member.name}`}
-                  >
-                    <Mail size={14} /> Contactar
+                  <button className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:bg-white/10"
+                    style={{ border: "1px solid var(--border2)" }}
+                    aria-label="Email">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/50">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                    </svg>
                   </button>
                 </div>
               </div>

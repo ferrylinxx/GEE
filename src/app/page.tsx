@@ -2,8 +2,8 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Team from "@/components/Team";
-import Publications from "@/components/Publications";
-import Clients from "@/components/Clients";
+import Insights from "@/components/Insights";
+import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -13,8 +13,8 @@ export default function Home() {
       <Services />
       <About />
       <Team />
-      <Publications />
-      <Clients />
+      <Insights />
+      <Testimonials />
       <Contact />
     </main>
   );
